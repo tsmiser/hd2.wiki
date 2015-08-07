@@ -47,18 +47,20 @@ a. 3rd party contract
 
 In the urls below "--3rdPartySystemName--" is a variable that corresponds to the system HD is integrating with. The contract will always be the same only the name of the system will change. The potential values for this as it pertains to the integration list above are: namely, xero and intuit.
 
+
 **http://integration.ap2cloud.com/hd2--3rdPartySystemName--/employee**
 
-GET
+**GET**
 
 Returns a list of all employees for the organization.
 
 Response: JSON List - Employee Model
 
 
+
 **http://integration.ap2cloud.com/hd2--3rdPartySystemName--/employee/{id}**
 
-GET
+**GET**
 
 Returns a single employee record.
 
