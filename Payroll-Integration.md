@@ -72,56 +72,10 @@ Response: JSON - See Employee Model
 
 ```json
 {
-    "inviteCode": "String, not required",
+    "payrollId": "String, required",
     "lastName": "String, required",
     "firstName": "String, required",
-    "address": {
-        "lineOne": "String, required",
-        "lineTwo": "String, not required",
-        "city": "String, required",
-        "state": "String, not required",
-        "postalCode": "String, not required",
-        "country": "String, not required"
-    },
-    "email": "String, required",
-    "phone": "String, not required",
-    "ssn": "String, not required",
-    "dob": "String, not required",
-    "citizenship": "String, not required",
-    "permanent_resident": "boolean, not required",
-    "terms_accepted": "String, not required",
-    "retirement_age": "String, not required",
-    "retirement_accounts": [
-        {
-            "apex_id": "String, not required",
-            "type": "String, not required",
-            "value": "String, not required",
-            "status": "String, not required",
-            "funding_source": "boolean, not required",
-            "deposit_eligible": "boolean, not required",
-            "positions": {
-                "key": "value"
-            },
-            "balancing_needed": "boolean, not required",
-            "pending_trading": "boolean, not required"
-        }
-    ],
-    "account_status": "String, not required",
-    "contribution": {
-        "day": "String, not required",
-        "amount": "String, not required"
-    },
-    "auto_escalation": "boolean, not required",
-    "company": "String, not required",
-    "companyid": "String, required",
-    "married": "boolean, not required",
-    "married_joint_filing": "boolean, not required",
-    "max_income": "String, not required",
-    "min_income": "String, not required",
-    "bank_id": "String, not required",
-    "displayed_bank_id": "String, not required",
-    "risk_model": "String, not required",
-    "calculated_risk_model": "String, not required"
+    "email": "String, required"
 }
 ```
 
