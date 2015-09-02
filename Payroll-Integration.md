@@ -50,15 +50,15 @@ Offers a few different types of security, in our case the HTTP session based mod
 
 * Guide user to select from import source.
 
-* Once Namely is selected the user is presented with two input fields. One is the organization name in namely (this is whatever the subdomain is: <org-name>.namely.com . The other is the client Id.
+* Once Namely is selected the user is presented with two input fields. One is the organization name in namely (this is whatever the subdomain is: \<org-name\>.namely.com . The other is the client Id.
 
-* Direct the user to https://<org-name>.namely.com/api/v1/oauth2/authorize?response_type=token&client_id=4905c59a0c6698731601660dabcb29ee&redirect_uri=http://www.honestdollar.com/close. An old school popup might work well here as we will probably want to redirect and close on redirect.
+* Direct the user to https://\<org-name\>.namely.com/api/v1/oauth2/authorize?response_type=token&client_id=4905c59a0c6698731601660dabcb29ee&redirect_uri=http://www.honestdollar.com/close. An old school popup might work well here as we will probably want to redirect and close on redirect.
 
 * The redirect_uri is where the user will be redirected to after they authorize HD to access their account. The end of the url will have something like this appended on to it: #access_token=dcc313fe0d9241268a122416f8151942&expires_in=899&token_type=bearer . Store the access_token value;
 
 * Sign all subsequent requests with the headers:
- - Authorization: Bearer <access_token>
- - Client: <Organization-name (same as above)>
+ - Authorization: Bearer \<access_token\>
+ - Client: \<Organization-name (same as above)\>
 
 ### Xero
 
