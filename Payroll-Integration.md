@@ -37,7 +37,7 @@ Offers a few different types of security, in our case the HTTP session based mod
 
 ####Authorization Flow
 
-Client Steps:
+**Client Steps:**
 
 * Login to namely. 
 * Go to Admin->API. 
@@ -46,7 +46,7 @@ Client Steps:
 * Click on your newly created client under API Clients. 
 * Copy the Client Identifier into your clipboard.
 
-UI Steps
+**UI Steps:**
 
 * Guide user to select from import source.
 
