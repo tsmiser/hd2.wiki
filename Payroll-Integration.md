@@ -62,7 +62,38 @@ Offers a few different types of security, in our case the HTTP session based mod
 
 ### Xero
 
-### Intuit
+Will use a similar front end integration like the Namely integration. The main difference is Xero uses Oauth1.0 for authentication. Xero uses a strict Oauth1.0 flow so a javascript lib for oauth is recommended. Below is one example: 
+
+https://github.com/ddo/oauth-1.0a
+
+
+#### Authorization Flow
+
+**Xero Demo Account**
+
+username: tim@honestdollar.com
+password: Password123 
+
+**Client Steps:**
+
+* Sign up for a Xero account and log in.
+
+**UI Steps:**
+
+HD's Xero App Consumer Key: OFSJRCQREICBLBWLLYED3ASTW4XIPV
+HD's Xero App Consumer Secret: R4F9LZV3DRG9SO4WUJVDLTN5ODSCPR
+
+
+
+* Retrieve the initial Oauth token: https://api.xero.com/oauth/RequestToken?oauth_callback=<callback_url_under_honest_dollar_domain>&oauth_consumer_key=OFSJRCQREICBLBWLLYED3ASTW4XIPV&oauth_signature_method=HMAC-SHA1&oauth_timestamp=<current-timestamp>&oauth_nonce=<unique_key_oauth_lib_will_handle>&oauth_version=1.0&oauth_signature=<see_below>
+
+* The oauth_signature is a hash of the whole rest of the url. Manual instructions are here: https://dev.twitter.com/oauth/overview/creating-signatures . An Oauth lib will handle this. 
+
+* Redirect the HD User to 
+
+### Zen/Gusto
+
+###
 
 # REST Contract
 
@@ -110,6 +141,11 @@ Response: JSON - See Employee Model
 
 ![](http://i59.tinypic.com/2uxv4wi.png)
 
+## Xero Integration
+
+
+## Zen/Gusto Integration
+
 
 # Future Considerations
 
@@ -118,7 +154,6 @@ Response: JSON - See Employee Model
 * Published Integration API/Dev site
 
  
-
 
 
 
