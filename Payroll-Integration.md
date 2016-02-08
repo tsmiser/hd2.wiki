@@ -62,7 +62,7 @@ Offers a few different types of security, in our case the HTTP session based mod
 
 ### Xero
 
-Will use a similar front end integration like the Namely integration. The main difference is Xero uses Oauth1.0 for authentication. Xero uses a strict Oauth1.0 flow so a javascript lib for oauth is recommended. Below is one example: 
+Will use a similar front end integration like the Namely integration. The main difference is Xero uses Oauth1.0 for authentication. Xero uses a strict Oauth1.0 flow so a javascript lib for Oauth 1.0 is recommended. Below is one example: 
 
 https://github.com/ddo/oauth-1.0a
 
@@ -85,11 +85,25 @@ HD's Xero App Consumer Secret: R4F9LZV3DRG9SO4WUJVDLTN5ODSCPR
 
 
 
-* Retrieve the initial Oauth token: https://api.xero.com/oauth/RequestToken?oauth_callback=<callback_url_under_honest_dollar_domain>&oauth_consumer_key=OFSJRCQREICBLBWLLYED3ASTW4XIPV&oauth_signature_method=HMAC-SHA1&oauth_timestamp=<current-timestamp>&oauth_nonce=<unique_key_oauth_lib_will_handle>&oauth_version=1.0&oauth_signature=<see_below>
+1. Retrieve the initial Oauth token: https://api.xero.com/oauth/RequestToken?oauth_callback=<callback_url_under_honest_dollar_domain>&oauth_consumer_key=OFSJRCQREICBLBWLLYED3ASTW4XIPV&oauth_signature_method=HMAC-SHA1&oauth_timestamp=<current-epoch-timestamp>&oauth_nonce=<unique_key_oauth_lib_will_handle>&oauth_version=1.0&oauth_signature=<see_below>
 
-* The oauth_signature is a hash of the whole rest of the url. Manual instructions are here: https://dev.twitter.com/oauth/overview/creating-signatures . An Oauth lib will handle this. 
+2. The oauth_signature is a hash of the whole rest of the url. Manual instructions are here: https://dev.twitter.com/oauth/overview/creating-signatures . An Oauth 1.0 lib will handle this (recommended). 
 
-* Redirect the HD User to 
+3. Returned from the initial call will be a token and a token_secret. Cache both. 
+
+4. Redirect the HD User to: https://api.xero.com/oauth/Authorize?scope=payroll.employees&oauth_consumer_key=OFSJRCQREICBLBWLLYED3ASTW4XIPV&oauth_token=<token_retrieved_from_step_1>&oauth_signature_method=HMAC-SHA1&oauth_timestamp=<current-epoch-timestamp>&oauth_nonce=<unique_key_oauth_lib_will_handle>&oauth_version=1.0&oauth_signature=<generated_signature> . Both the consumer_secret and token_secret should be involved in signing this request.
+
+5. User will be redirected to the callback url provided in step 1 and a new token and token_verifier number will be returned as url params on the callback.
+
+6. Next call: https://integration.ap2cloud.com/hd2xero/employees with the following http headers:
+
+* Authorization - The token received from the callback
+* Token-Secret - The secret received in step 3
+* Token-Verifier - The token_verifier number retrieved in Step 5
+
+7. Normalized employee data should then be returned. Same format as Namely integration. 
+
+
 
 ### Zen/Gusto
 
