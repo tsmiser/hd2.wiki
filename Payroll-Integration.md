@@ -85,13 +85,13 @@ HD's Xero App Consumer Secret: R4F9LZV3DRG9SO4WUJVDLTN5ODSCPR
 
 
 
-1. Retrieve the initial Oauth token: https://api.xero.com/oauth/RequestToken?oauth_callback=<callback_url_under_honest_dollar_domain>&oauth_consumer_key=OFSJRCQREICBLBWLLYED3ASTW4XIPV&oauth_signature_method=HMAC-SHA1&oauth_timestamp=<current-epoch-timestamp>&oauth_nonce=<unique_key_oauth_lib_will_handle>&oauth_version=1.0&oauth_signature=<see_below>
+1. Retrieve the initial Oauth token: https://api.xero.com/oauth/RequestToken?oauth_callback=callback_url_under_honest_dollar_domain&oauth_consumer_key=OFSJRCQREICBLBWLLYED3ASTW4XIPV&oauth_signature_method=HMAC-SHA1&oauth_timestamp=current-epoch-timestamp&oauth_nonce=unique_key_oauth_lib_will_handle&oauth_version=1.0&oauth_signature=see_below
 
 2. The oauth_signature is a hash of the whole rest of the url. Manual instructions are here: https://dev.twitter.com/oauth/overview/creating-signatures . An Oauth 1.0 lib will handle this (recommended). 
 
 3. Returned from the initial call will be a token and a token_secret. Cache both. 
 
-4. Redirect the HD User to: https://api.xero.com/oauth/Authorize?scope=payroll.employees&oauth_consumer_key=OFSJRCQREICBLBWLLYED3ASTW4XIPV&oauth_token=<token_retrieved_from_step_1>&oauth_signature_method=HMAC-SHA1&oauth_timestamp=<current-epoch-timestamp>&oauth_nonce=<unique_key_oauth_lib_will_handle>&oauth_version=1.0&oauth_signature=<generated_signature> . Both the consumer_secret and token_secret should be involved in signing this request.
+4. Redirect the HD User to: https://api.xero.com/oauth/Authorize?scope=payroll.employees&oauth_consumer_key=OFSJRCQREICBLBWLLYED3ASTW4XIPV&oauth_token=token_retrieved_from_step_1&oauth_signature_method=HMAC-SHA1&oauth_timestamp=current-epoch-timestamp&oauth_nonce=unique_key_oauth_lib_will_handle&oauth_version=1.0&oauth_signature=generated_signature . Both the consumer_secret and token_secret should be involved in signing this request.
 
 5. User will be redirected to the callback url provided in step 1 and a new token and token_verifier number will be returned as url params on the callback.
 
@@ -157,7 +157,7 @@ Response: JSON - See Employee Model
 
 ## Xero Integration
 
-
+![](http://i65.tinypic.com/2uxwit5.jpg)
 ## Zen/Gusto Integration
 
 
@@ -168,6 +168,5 @@ Response: JSON - See Employee Model
 * Published Integration API/Dev site
 
  
-
 
 
